@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXUS">
+  <title>NEXUS — Personal Center</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">N</div><span>NEXUS</span></div>
+      <div class="menu-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-button active" data-page="home"><span>⌂</span> Accueil</button>
+        <button class="nav-button" data-page="notes"><span>▤</span> Notes</button>
+        <button class="nav-button" data-page="tools"><span>◈</span> Outils</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+        <button class="settings-button" data-page="settings">⚙ Paramètres</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="top-label">PERSONAL CONTROL CENTER</div><div class="page-title" id="pageTitle">Accueil</div></div>
+        <div class="top-right">
+          <div class="live-status"><span class="status-dot"></span> EN DIRECT</div>
+          <button id="fullscreenButton" class="fullscreen-button" aria-label="Plein écran">⛶</button>
+        </div>
+      </header>
+      <section class="page active" id="home">
+        <div class="clock-panel">
+          <div class="clock-caption"><span>LOCAL TIME</span><span class="clock-line"></span><span id="timezone">EUROPE / PARIS</span></div>
+          <div class="clock"><span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span><span class="seconds" id="seconds">00</span></div>
+          <div class="date" id="date">Chargement...</div>
+          <div class="clock-footer"><span class="pulse"></span>SYNCHRONISATION TEMPS RÉEL</div>
+        </div>
+        <div class="bottom-widgets">
+          <div class="widget"><div class="widget-label">JOUR</div><div class="widget-value" id="dayNumber">--</div><div class="widget-subtitle">Jour de l'année</div></div>
+          <div class="widget"><div class="widget-label">ANNÉE</div><div class="widget-value" id="year">----</div><div class="widget-subtitle">Année actuelle</div></div>
+          <div class="widget"><div class="widget-label">ÉTAT DU SYSTÈME</div><div class="widget-value online">OPÉRATIONNEL</div><div class="widget-subtitle">Tous les systèmes actifs</div></div>
+        </div>
+      </section>
+      <section class="page" id="notes">
+        <div class="section-card">
+          <div class="section-heading">MES NOTES</div>
+          <p class="description">Ton espace personnel. Les modifications sont sauvegardées automatiquement.</p>
+          <textarea id="notesInput" placeholder="Écris quelque chose..."></textarea>
+          <div class="save-status" id="saveStatus">Sauvegarde automatique activée</div>
+        </div>
+      </section>
+      <section class="page" id="tools">
+        <div class="section-heading">MES OUTILS</div>
+        <div class="tools-grid">
+          <div class="tool-card"><div class="tool-icon">◷</div><div class="tool-name">Horloge</div><div class="tool-description">Heure locale en temps réel</div></div>
+          <div class="tool-card"><div class="tool-icon">▤</div><div class="tool-name">Bloc-notes</div><div class="tool-description">Notes personnelles</div></div>
+          <div class="tool-card" id="fullscreenTool"><div class="tool-icon">⛶</div><div class="tool-name">Plein écran</div><div class="tool-description">Mode immersif</div></div>
+        </div>
+      </section>
+      <section class="page" id="settings">
+        <div class="section-card">
+          <div class="section-heading">PARAMÈTRES</div>
+          <div class="setting-row"><div><div class="setting-name">Application</div><div class="description">NEXUS Personal Center</div></div><span class="setting-value">V1.0</span></div>
+          <div class="setting-row"><div><div class="setting-name">Affichage</div><div class="description">Interface optimisée paysage</div></div><span class="setting-value">LANDSCAPE</span></div>
+          <div class="setting-row"><div><div class="setting-name">Horloge</div><div class="description">Synchronisation avec l'iPhone</div></div><span class="setting-value">ACTIVE</span></div>
+        </div>
+      </section>
+      <footer class="footer"><span>NEXUS OS</span><span>PERSONAL ENVIRONMENT</span><span>VERSION 1.0</span></footer>
+    </main>
+  </div>
+  <div class="rotate-message"><div class="rotate-icon">↻</div><h2>TOURNE TON IPHONE</h2><p>NEXUS est optimisé pour une utilisation horizontale.</p></div>
+  <script src="app.js"></script>
+</body>
+</html>
